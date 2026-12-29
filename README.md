@@ -1,20 +1,86 @@
 # AI Search Schema Markup Checker
 
-Check, write and test schema markup (JSON-LD structured data) for AI search. By John Strozier.
+**You built a website, for yourself or for a client. You want ChatGPT and other AI tools to find the information on it. They may be getting a blank page, or the wrong facts.**
 
-Find the errors in what a website tells machines about the company behind it.
+This checks what they can read. Run one command on your page, and it lists the errors and what to do about each one. You don't need to know SEO.
+
+## Why you need this
+
+You built it with Lovable, Cursor, Claude Code, Next.js or something else. It loads and it looks right. But you see it in a browser, and most AI crawlers don't use one.
+
+- **They may see a blank page.** [Most AI crawlers don't run JavaScript](https://vercel.com/blog/the-rise-of-the-ai-crawler). If your text only shows up after the JavaScript runs, there is nothing for them to read.
+- **You may be blocking them.** One line in `robots.txt` or one `noindex` tag can keep your page out.
+- **Your code and your page may disagree.** An old phone number or price can sit in the code long after you changed it on the page. Nobody notices, because you can't see it on the screen.
+- **They may mix you up with someone else.** If another business has a name like yours, your site has to say which one you are.
+
+You won't find these by looking at the site, and neither will your client. That's why it needs a check.
+
+## Is this your problem?
+
+| What you're seeing | What this checks |
+|---|---|
+| Your website is not showing up on Google or in ChatGPT | Is the page blocked, marked `noindex`, or missing a sitemap? |
+| Your site works in the browser, but AI can't read it | Is the text in the HTML before any JavaScript runs? |
+| AI gives an old price, phone number or address | Does your code say the same thing as your page? |
+| AI confuses your business with another one | Does your site say who you are, and who you are not? |
+| You or your AI tool added schema markup, and you can't tell if it's right | Is it valid, and does it match the page? |
+
+A site can have these symptoms for other reasons too. This finds the errors it can check, and tells you what it couldn't.
+
+## What you get
+
+This is from a real report, on a made-up roofing company:
+
+```text
+Fact                     In the labels      On the visible page   Result
+-----------------------  -----------------  --------------------  ---------
+phone number             +1-503-555-0148    (503) 555-0199        DIFFERENT
+price (Roof inspection)  1200.00 USD        $1,500                DIFFERENT
+founding date            1998               not found             MISSING
+name                     Fernquill Roofing  Fernquill Roofing     same
+```
+
+And this is what it says about a page that is built by JavaScript:
+
+```text
+error: Only 2 words are in the raw HTML. The text is probably added by JavaScript,
+so AI crawlers see an almost empty page.
+```
+
+**"Labels" means schema markup, also called JSON-LD or structured data.** It's a block of facts in your page's code that machines read and people don't see: your name, phone number, prices and so on.
+
+## Fix what it finds
+
+The tool finds errors. It doesn't change your site. If you build with an AI coding tool, save the report as a file:
+
+```bash
+proof check https://your-site.example --format markdown -o report.md
+```
+
+Then give `report.md` to your coding tool and say: "Fix the errors in this report. Don't add any fact I haven't confirmed." Read the changes, publish them, and run the check again.
+
+## What it won't do
+
+It won't get you ranked, and it can't promise that ChatGPT will mention you. It counts errors you can fix. The rule behind it:
 
 > The entity with the least errors wins.
 
-This tool is meant for the owner of a site of up to about 600 pages. It is not meant for a large publisher. That is guidance, not a limit in the code.
-
 **Who pays.** `proof check`, the hard-case library, `proof bible` and `proof build` are free and use no AI. Drafting a fix uses your own AI tool. `proof test` uses your own API keys, and you pay the AI companies for those calls. The cost depends on how many questions you ask, not on how many pages the site has.
+
+**Size.** It is meant for the owner of a site of up to about 600 pages, not a large publisher. That is guidance, not a limit in the code.
 
 > **This is an early test version.** Start with [TESTING.md](TESTING.md): what to try, what is already known to be wrong, and what to send back. Then read [SECURITY.md](SECURITY.md): what it blocks and what it can't.
 
 ## Install
 
-You need Python 3.11 or newer. The package isn't on PyPI yet, so install it from this folder. Open a terminal in the folder that holds this README, then:
+You need Python 3.11 or newer and a terminal. The package isn't on PyPI yet, so download this folder first:
+
+```bash
+git clone https://github.com/7711222/ai-search-schema-markup-checker.git
+cd ai-search-schema-markup-checker
+```
+
+Or click the green **Code** button, choose **Download ZIP**, unpack it, and open a terminal in that folder. Then:
 
 Mac or Linux:
 
@@ -40,7 +106,13 @@ The command is `proof`. If a new terminal window can't find it, run the `activat
 proof check --html-file tests/fixtures/html/facts-only-in-labels.html
 ```
 
-That reads one saved page and lists the errors. To check your own page: `proof check https://your-site.example`. It needs no key.
+That reads one saved page and lists the errors. Now check your own page:
+
+```bash
+proof check https://your-site.example
+```
+
+It needs no key and no account.
 
 Then read one hard case, such as [similar names](cases/01-similar-names/case.md). The nine cases are in [cases/README.md](cases/README.md).
 
