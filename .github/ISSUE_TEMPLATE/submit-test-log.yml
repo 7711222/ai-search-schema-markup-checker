@@ -1,0 +1,73 @@
+name: Submit a test result
+description: Share a before and after test run. Remove secrets, private data, and other businesses' names first.
+title: "[Test]: "
+labels: ["test-result"]
+body:
+  - type: input
+    id: layer
+    attributes:
+      label: Layer or hard case tested
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site tested
+      description: The site's address. Test only a site you own, or one whose owner has given written permission.
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I own this site, or its owner has given written permission to test it.
+          required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change, and the date it was made
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: The prompt file
+      description: Paste prompts.yaml, or say where it is saved.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Baseline and after logs
+      description: The three runs, or a link to them. Include results that show no change.
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: Evidence that the engines saw the change
+      description: A server log line, or a public index showing the new text. Leave this empty if you found none.
+    validations:
+      required: false
+  - type: dropdown
+    id: trust
+    attributes:
+      label: Who ran it
+      options:
+        - Run by the maintainer
+        - Submitted by the community
+        - Replicated by a second party
+    validations:
+      required: true
+  - type: checkboxes
+    id: cleaned
+    attributes:
+      label: Before you submit
+      options:
+        - label: API keys, personal data, and confidential client information are removed.
+          required: true
+        - label: Other businesses in the answers are named Business A, Business B, and so on. Every wrong claim is labeled as the AI's error.
+          required: true
+        - label: I have the right to share these logs, under CC BY 4.0.
+          required: true

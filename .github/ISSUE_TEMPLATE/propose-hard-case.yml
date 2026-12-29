@@ -1,0 +1,49 @@
+name: Propose a hard case
+description: A true fact about a business that schema.org has no clean way to state.
+title: "[Case]: "
+labels: ["new-case"]
+body:
+  - type: textarea
+    id: the_case
+    attributes:
+      label: The case in plain words
+      description: What is true about the business that markup cannot state cleanly? Do not name a real business.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: The types and properties you used, and what went wrong or was left unsaid.
+    validations:
+      required: true
+  - type: textarea
+    id: visible_sentence
+    attributes:
+      label: The sentence a visitor should read
+      description: The same fact in plain words.
+    validations:
+      required: true
+  - type: textarea
+    id: test_questions
+    attributes:
+      label: Questions that would show whether AI got it right
+      description: Two or three questions whose answer depends on this case.
+    validations:
+      required: false
+  - type: input
+    id: schema_issue
+    attributes:
+      label: Related schema.org issue
+      description: A link to an open schema.org issue for this gap, if one exists.
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: The example names no real business and holds no private data.
+          required: true
+        - label: I agree that this text is shared under CC BY 4.0.
+          required: true

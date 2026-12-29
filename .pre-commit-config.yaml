@@ -1,0 +1,9 @@
+# Blocks commits that contain an API key or a local settings file.
+# Set up once with: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: check-secrets
+        name: Block API keys and local settings files
+        entry: python scripts/check_secrets.py
+        language: system

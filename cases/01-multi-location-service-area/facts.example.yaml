@@ -1,0 +1,25 @@
+# Hard Case 01: Multi-location business with on-site / service-area work
+# Status: STUB — FICTIONAL DEMO DATA, NOT YET LIVE-TESTED
+case_id: "01-multi-location-service-area"
+status: "stub_not_tested"
+schema_org_limitation: "schema.org LocalBusiness assumes a single storefront; owners often stuff all branches onto the homepage or omit that work happens at the customer's site."
+organization:
+  name: "Desert Ridge Mechanical"
+  url: "https://example-regional-trades.com"
+  id: "https://example-regional-trades.com/#organization"
+branch:
+  name: "Desert Ridge Mechanical — Palm Desert Branch"
+  page_url: "https://example-regional-trades.com/locations/palm-desert/"
+  id: "https://example-regional-trades.com/locations/palm-desert/#localbusiness"
+  street_address: "74100 Example Way, Suite 102"
+  city: "Palm Desert"
+  state: "CA"
+  postal_code: "92260"
+  service_delivery: "On-site at the customer's property (no walk-in retail counter)"
+  area_served:
+    - "Palm Desert, CA"
+    - "Cathedral City, CA"
+    - "Rancho Mirage, CA"
+  services:
+    - "Commercial HVAC Repair"
+    - "Preventive Maintenance Agreements"

@@ -1,0 +1,300 @@
+catalog_version: "2.0"
+last_reviewed: "2026-12-29"
+source: "The project's research notes. Ratings are copied from them and not changed."
+
+# Cited: do AI answers use this kind of source? often | sometimes | not seen | claimed | does not apply
+# Tested: did a controlled test show that adding the layer changed answers? not tested | partly | no change found | change found
+# A Tested rating changes only after the same result on at least 3 sites, with at least one run by someone other than the person who proposed the layer.
+
+layers:
+  - number: 1
+    id: official-registries
+    name: "Official public registries"
+    kind: record
+    description: "Shows that the business exists as a legal entity recorded by a third party, such as Secretary of State filings, OpenCorporates, GLEIF LEI, SEC EDGAR and D-U-N-S."
+    how_to_implement: "State the legal name and registration number in visible text on the site, with a link to the official record. A record exists whether or not the site links to it; the quick change a business can make is on its own site."
+    how_to_verify: "Ask the engines whether the business exists, where it is registered and under what legal name. Compare accuracy and citations to the official record before and after the change."
+    official_sources:
+      - "https://www.gleif.org/en/"
+      - "https://opencorporates.com/"
+    cited:
+      status: sometimes
+      evidence: "Public registers were 23.8% of named sources in the UK solicitor study."
+      sources:
+        - "https://x.com/samallcock_/status/2135964906910548017"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 2
+    id: review-platforms
+    name: "Review platforms"
+    kind: record
+    description: "Third-party customer experience and current status on Google Business Profile, Yelp, Trustpilot, G2 and BBB."
+    how_to_implement: "Link to the business's existing review profiles. Never add, remove or solicit reviews for a test."
+    how_to_verify: "Ask the engines to summarize customer feedback. Compare which review sources are cited before and after."
+    official_sources:
+      - "https://support.google.com/business/"
+    cited:
+      status: claimed
+      evidence: "An earlier draft said ChatGPT and Google AI Overviews retrieve reviews directly. No study is linked for this."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 3
+    id: consistent-nap-directories
+    name: "Consistent name, address and phone (NAP) across directories"
+    kind: record
+    description: "The same business details match across Bing Places, Apple Business Connect, Google, Yelp and trade directories, including all basic facts across profiles and a LinkedIn company page for B2B firms."
+    how_to_implement: "Count the contradictions first, then fix mismatches in the main directories."
+    how_to_verify: "Ask for address, phone and hours. Compare accuracy and confusion with another business before and after."
+    official_sources:
+      - "https://www.bingplaces.com/"
+    cited:
+      status: claimed
+      evidence: "An earlier draft said Bing Places feeds ChatGPT local retrieval. No study is linked for this."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 4
+    id: google-knowledge-graph-mids
+    name: "Google Knowledge Graph machine IDs"
+    kind: record
+    description: "Which entity Google associates with a business, person or place. Older IDs use /m/ from Freebase, which shut down in 2016. Newer IDs use /g/, sometimes shown as kgmid= in URLs."
+    how_to_implement: "A business cannot edit this ID. The only change is to reference it in markup, which is layer 7."
+    how_to_verify: "Compare each engine separately for correct identification of the business."
+    official_sources:
+      - "https://developers.google.com/knowledge-graph"
+    cited:
+      status: sometimes
+      evidence: "Core to Google Search and Knowledge Panels. No public controlled study shows a direct boost to ChatGPT or Claude citations."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 5
+    id: wikidata-and-dbpedia
+    name: "Wikidata Q-IDs and DBpedia"
+    kind: record
+    description: "Shared definitions for concepts, cities and notable organizations. Example: Wikidata Q49108."
+    how_to_implement: "Link the concept or town to an existing entry. Use IDs for concepts and places. Do not tell users to create an item for their own company, because notability rules limit entries for small businesses."
+    how_to_verify: "Ask about a specialized service or service area, before and after the links are added."
+    official_sources:
+      - "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+      - "https://www.dbpedia.org/"
+    cited:
+      status: sometimes
+      evidence: "Widely used in LLM training data and disambiguation research. The research notes link no specific study for this."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 6
+    id: entity-linking-visible-copy
+    name: "Entity linking in visible copy"
+    kind: on-site
+    description: "Plain, checkable facts in the text a visitor can read, such as exact license numbers, registries and towns."
+    how_to_implement: "Add exact facts and links to the visible HTML only. Confirm the text is in the HTML the server sends."
+    how_to_verify: "Ask for the license, service and location facts, before and after the visible facts are added."
+    official_sources:
+      - "https://schema.org/about"
+    cited:
+      status: often
+      evidence: "The best-supported layer. searchVIU found engines read visible prices and missed prices placed only in JSON-LD, on one made-up product page."
+      sources:
+        - "https://www.searchviu.com/en/schema-markup-and-ai-in-2025-what-chatgpt-claude-perplexity-gemini-really-see/"
+    tested:
+      status: partly
+      evidence: "searchVIU tested one page with eight fictitious products on October 30, 2025. It is one small test, not a controlled test on a business site."
+      sources:
+        - "https://www.searchviu.com/en/schema-markup-and-ai-in-2025-what-chatgpt-claude-perplexity-gemini-really-see/"
+
+  - number: 7
+    id: schema-org-extended
+    name: "schema.org extended properties"
+    kind: on-site
+    description: "Structured links to licenses, identifiers and outside definitions through additionalType, sameAs, identifier and hasCredential."
+    how_to_implement: "Leave visible copy unchanged and add only the JSON-LD. Check that each property is allowed on its type. 'about' is not listed for Organization on schema.org."
+    how_to_verify: "Compare answers before and after only the JSON-LD is added."
+    official_sources:
+      - "https://schema.org/docs/howwework.html"
+      - "https://schema.org/additionalType"
+      - "https://schema.org/sameAs"
+      - "https://schema.org/identifier"
+      - "https://schema.org/hasCredential"
+      - "https://pending.schema.org/"
+    cited:
+      status: not seen
+      evidence: "Schema is common on cited pages, but that is correlation. Botric found 87% of the cited pages it could read had JSON-LD, and Ahrefs found AI-cited pages were almost three times more likely to have JSON-LD."
+      sources:
+        - "https://www.botric.ai/research/schema-markup-ai-citations"
+        - "https://ahrefs.com/blog/schema-ai-citations/"
+    tested:
+      status: no change found
+      evidence: "The one layer with a large controlled test. Ahrefs followed 1,885 pages that added structured data against 4,000 control pages and said adding schema produced no major uplift in citations on any platform."
+      sources:
+        - "https://ahrefs.com/blog/schema-ai-citations/"
+
+  - number: 8
+    id: rdf-triples-json-ld
+    name: "RDF triples and JSON-LD"
+    kind: on-site
+    description: "Relationships written as subject, predicate, object triples."
+    how_to_implement: "Publish a set of verified facts as triples in a separate published facts file, without changing visible text."
+    how_to_verify: "Compare whether answers include those facts before and after. A test cannot tell this apart from layer 7, because both add JSON-LD; it may be merged into layer 7 later."
+    official_sources:
+      - "https://www.w3.org/TR/json-ld11/"
+      - "https://www.w3.org/TR/rdf11-concepts/"
+    cited:
+      status: not seen
+      evidence: "The research notes list no evidence that AI answers use this layer."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 9
+    id: llms-txt
+    name: "llms.txt"
+    kind: on-site
+    description: "A Markdown map of key pages at /llms.txt. It guides readers but does not verify a claim."
+    how_to_implement: "Add /llms.txt."
+    how_to_verify: "Check server logs for AI crawler requests to /llms.txt and compare LLM answers before and after."
+    official_sources:
+      - "https://llmstxt.org/"
+    cited:
+      status: not seen
+      evidence: "97% of llms.txt files got zero requests in the Ahrefs study of 137,210 domains."
+      sources:
+        - "https://ahrefs.com/blog/llmstxt-study/"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 10
+    id: w3c-verifiable-credentials
+    name: "W3C Verifiable Credentials 2.0"
+    kind: on-site
+    description: "Cryptographically signed proof of licenses, degrees and business status. No mainstream consumer LLM search engine was found to verify these signatures during web retrieval."
+    how_to_implement: "Publish a credential and link to it."
+    how_to_verify: "Check server logs for requests to the credential, and compare answers before and after."
+    official_sources:
+      - "https://www.w3.org/TR/vc-data-model-2.0/"
+    cited:
+      status: not seen
+      evidence: "The research notes list no evidence that AI answers use this layer."
+      sources:
+        - "https://www.w3.org/news/2025/the-verifiable-credentials-2-0-family-of-specifications-is-now-a-w3c-recommendation"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 11
+    id: c2pa
+    name: "C2PA Content Credentials"
+    kind: on-site
+    description: "The origin and edit history of real photos and media. Social platforms and CDNs often strip the metadata."
+    how_to_implement: "Publish signed photos and confirm the metadata survives hosting."
+    how_to_verify: "Check that the content credential is still present on the hosted image, and compare answers before and after."
+    official_sources:
+      - "https://spec.c2pa.org/specifications/"
+    cited:
+      status: not seen
+      evidence: "The research notes list no evidence that AI answers use this layer."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+    notes: "The research notes say to link the current C2PA specification version. The C2PA site lists versions up to 2.5. Check the exact current URL before publishing."
+
+  - number: 12
+    id: domain-and-well-known
+    name: "Domain and .well-known identity"
+    kind: on-site
+    description: "A domain is tied to identities elsewhere through DNS TXT verification, /.well-known/did.json, rel='me' links and security.txt."
+    how_to_implement: "Add one mechanism at a time, starting with DNS TXT verification."
+    how_to_verify: "Test one mechanism at a time and compare answers before and after."
+    official_sources:
+      - "https://www.w3.org/TR/did-core/"
+    cited:
+      status: not seen
+      evidence: "The research notes list no evidence that AI answers use this layer."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 13
+    id: sitemaps-indexnow-crawl-access
+    name: "Sitemaps, IndexNow and crawl access"
+    kind: access
+    description: "Search engines and AI crawlers can discover and read current pages. Facts must be in the HTML the server sends, because major AI crawlers do not run JavaScript (Google's Gemini is the exception, because it uses Googlebot). Check that no CDN or firewall rule blocks AI crawlers that robots.txt allows."
+    how_to_implement: "Keep the sitemap current, allow AI crawlers in robots.txt, and make sure facts are in the server HTML."
+    how_to_verify: "Test sitemap, IndexNow and robots.txt changes separately. Compare server logs and time to discovery. Check this layer first, because it is a precondition for every other layer."
+    official_sources:
+      - "https://www.indexnow.org/documentation"
+    cited:
+      status: does not apply
+      evidence: "Access is a precondition, not proof. An earlier draft said IndexNow feeds Bing and ChatGPT search; no source is linked for the ChatGPT part."
+      sources:
+        - "https://vercel.com/blog/the-rise-of-the-ai-crawler"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 14
+    id: webmcp-endpoints
+    name: "WebMCP and structured agent endpoints"
+    kind: on-site
+    description: "AI agents can query live hours, pricing, inventory or license status through read-only tools. It serves agents that act, not AI answers about a business."
+    how_to_implement: "Add a read-only endpoint for current facts such as hours or availability."
+    how_to_verify: "Ask about current hours or availability before and after adding the read-only endpoint."
+    official_sources:
+      - "https://webmachinelearning.github.io/webmcp/"
+    cited:
+      status: not seen
+      evidence: "The research notes list no evidence that AI answers use this layer. WebMCP is a Draft Community Group Report dated December 24, 2026, not a standards-track draft."
+      sources: []
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []
+
+  - number: 15
+    id: industry-statutory-ids
+    name: "Industry-specific statutory IDs"
+    kind: record
+    description: "Permission to do the work, recorded by a regulator: state contractor boards, NPI (healthcare), NMLS (mortgage), State Bar or SRA (law), FINRA BrokerCheck and the SEC adviser search (finance)."
+    how_to_implement: "Publish the license number and expiry date in visible text and link to the official lookup. Fix the record first if it shows a lapse, because records cut both ways."
+    how_to_verify: "Ask whether the professional is registered and whether the license is current. Compare accuracy and citations to the official lookup before and after."
+    official_sources:
+      - "https://npiregistry.cms.hhs.gov/"
+      - "https://www.nmlsconsumeraccess.org/"
+      - "https://brokercheck.finra.org/"
+      - "https://adviserinfo.sec.gov/"
+    cited:
+      status: sometimes
+      evidence: "Public registers were 23.8% of named sources in the UK solicitor study."
+      sources:
+        - "https://x.com/samallcock_/status/2135964906910548017"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test is recorded in the research notes."
+      sources: []

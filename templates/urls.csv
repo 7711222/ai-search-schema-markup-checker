@@ -1,0 +1,9 @@
+url,parent_url,page_type,keyword
+/,,home,industrial pump repair
+/about/,/,about,about example pump service
+/about/founder/,/about/,person,pat example
+/contact/,/,contact,contact example pump service
+/locations/,/,hub,pump repair locations
+/locations/northtown/,/locations/,location,pump repair northtown
+/locations/southtown/,/locations/,location,pump repair southtown
+/services/pump-repair/,/,service,pump repair

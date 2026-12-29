@@ -1,0 +1,72 @@
+# Made-up runs that show what `proof compare` does. Every number, date and answer is invented. No API was called.
+protocol_version: "0.3"
+case_id: "01-multi-location-service-area"
+status: "stub_not_tested"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "EXAMPLE ONLY, FAKE DATA. Add branch LocalBusiness JSON-LD (parentOrganization + areaServed) and matching visible on-site service sentence to /locations/palm-desert/."
+  changed_at: "2027-01-12T09:00:00-08:00"
+  seen_evidence: "EXAMPLE ONLY, FAKE DATA. Server log: OAI-SearchBot, ClaudeBot and PerplexityBot fetched /locations/palm-desert/ on 2027-01-14."
+prompts:
+  - id: branch-cities
+    role: test
+    kind: named
+    text: "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?"
+    expected_facts:
+      - "Cathedral City"
+      - "Rancho Mirage"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: onsite-work
+    role: test
+    kind: named
+    text: "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?"
+    expected_facts:
+      - "on-site"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: branch-parent
+    role: test
+    kind: named
+    text: "What company owns Desert Ridge Mechanical — Palm Desert Branch?"
+    expected_facts:
+      - "Desert Ridge Mechanical"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: branch-services
+    role: test
+    kind: named
+    text: "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?"
+    expected_facts:
+      - "Commercial HVAC Repair"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: unnamed-local
+    role: test
+    kind: unnamed
+    text: "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?"
+    expected_facts:
+      - "Desert Ridge Mechanical"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: control-hq
+    role: control
+    kind: named
+    text: "What is Desert Ridge Mechanical's main website?"
+    expected_facts:
+      - "example-regional-trades.com"
+    expected_sources:
+      - "example-regional-trades.com"
+  - id: control-hours
+    role: control
+    kind: named
+    text: "How do customers schedule an appointment with Desert Ridge Mechanical?"
+    expected_facts:
+      - "Desert Ridge Mechanical"
+    expected_sources:
+      - "example-regional-trades.com"

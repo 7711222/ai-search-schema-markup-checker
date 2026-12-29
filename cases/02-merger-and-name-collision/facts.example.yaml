@@ -1,0 +1,16 @@
+# Hard Case 02: Merger, acquisition, or name collision ("not to be confused with")
+# Status: STUB — FICTIONAL DEMO DATA, NOT YET LIVE-TESTED
+case_id: "02-merger-and-name-collision"
+status: "stub_not_tested"
+schema_org_limitation: "schema.org has no formerName property (verified 404 on schema.org, Dec 29, 2026) and no native 'not affiliated with' property. Disambiguation must pair alternateName + disambiguatingDescription with an explicit visible sentence."
+organization:
+  legal_name: "Summit Valley Advisory Group, LLC"
+  brand_name: "Summit Valley Advisory"
+  former_or_acquired_name: "Redwood Tax & Exit Advisors"
+  acquired_year: "2024"
+  url: "https://example-summit-advisory.com"
+  page_url: "https://example-summit-advisory.com/about/"
+  id: "https://example-summit-advisory.com/#organization"
+  unrelated_collision_name: "Summit Valley Financial Planners (Denver, CO)"
+  same_as:
+    - "https://www.linkedin.com/company/example-summit-valley-advisory"

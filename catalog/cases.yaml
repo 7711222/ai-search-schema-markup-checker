@@ -1,0 +1,198 @@
+cases_version: "0.1"
+last_reviewed: "2026-12-29"
+source: "The project's research notes. Patterns are proposed. None has been tested."
+vocabulary: "catalog/schemaorg-terms.json"
+
+# A hard case is a true fact about a business that schema.org has no clean way to state.
+# uses: every schema.org type and property the pattern names. The check confirms each one exists
+#       and that each property is used on that type or on one of its parent types.
+# Tested: not tested | partly | no change found | change found
+# A Tested rating changes only after the same result on at least 3 sites, with at least one run by someone other than the proposer.
+
+cases:
+  - number: 1
+    id: similar-names
+    name: "Similar or colliding names, and coined names corrected as typos"
+    the_case: "Another business has a similar name, or the name is a coined word that tools correct as a typo. AI answers mix the two up."
+    pattern: "One Organization with its name, its registered name, the spellings people really use, a one-line description that tells it apart, and links to its own profiles."
+    uses:
+      - type: Organization
+        properties: [name, legalName, alternateName, disambiguatingDescription, sameAs, url]
+    visible_sentence_says: "Which business this is, where it is, what it does, and which similar names it is not."
+    sentence_template: "<business name> is a <what it is> in <place>. It is not connected to <similar name>."
+    cannot_say: "No property says 'is not the same as'."
+    sources:
+      - "https://schema.org/disambiguatingDescription"
+      - "https://schema.org/alternateName"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 2
+    id: person-and-company
+    name: "A person and their company"
+    the_case: "A site is about a person and also about the company that person runs. Tools describe one and lose the other, or merge them."
+    pattern: "One Person and one Organization, each with its own @id, joined by founder and worksFor. Each page names one of the two as its subject with mainEntity. The person's page can be a ProfilePage."
+    uses:
+      - type: Person
+        properties: [name, worksFor, sameAs, url]
+      - type: Organization
+        properties: [name, founder, url]
+      - type: ProfilePage
+        properties: [mainEntity]
+    visible_sentence_says: "Who the person is, what the company is, and how the two are related."
+    sentence_template: "<person name> is the founder of <company name>, a <what it is> in <place>."
+    cannot_say: "Nothing says which of the two a shared name means."
+    sources:
+      - "https://schema.org/founder"
+      - "https://schema.org/worksFor"
+      - "https://schema.org/ProfilePage"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 3
+    id: several-locations
+    name: "Several locations of one organization"
+    the_case: "One business has more than one location. Tools treat each location as a separate business, or give one location's phone and address for another."
+    pattern: "One Organization for the whole business. Each location is a LocalBusiness on its own page, with its own @id, address and phone, linked to the whole with parentOrganization. Departments inside one location use department."
+    uses:
+      - type: Organization
+        properties: [name, url, department]
+      - type: LocalBusiness
+        properties: [name, parentOrganization, address, telephone, url]
+      - type: PostalAddress
+        properties: [streetAddress, addressLocality, addressRegion, postalCode]
+    visible_sentence_says: "On each location page: that it is a location of the named business, with that location's own address and phone."
+    sentence_template: "<location name> is a location of <business name>."
+    cannot_say: "No property marks the head office."
+    sources:
+      - "https://schema.org/parentOrganization"
+      - "https://schema.org/department"
+      - "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 4
+    id: mergers-and-rebrands
+    name: "Mergers, acquisitions and rebrands"
+    the_case: "A company was bought, merged or renamed. Tools keep describing the old company, or do not connect the old name to the new one."
+    pattern: "The current Organization keeps the old name in alternateName and the registered name in legalName. A company that was absorbed and no longer exists carries dissolutionDate. One that still trades under the buyer uses parentOrganization."
+    uses:
+      - type: Organization
+        properties: [name, legalName, alternateName, dissolutionDate, parentOrganization]
+    visible_sentence_says: "What happened, to whom, and when, in one sentence on the page about the company."
+    sentence_template: "<old name> became part of <new name> in <year> and now trades as <current name>."
+    cannot_say: "No property says 'acquired by', 'merged into' or 'formerly called'."
+    sources:
+      - "https://schema.org/dissolutionDate"
+      - "https://schema.org/legalName"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 5
+    id: umbrella-service
+    name: "An umbrella service made of sub-services"
+    the_case: "A business sells one named service that is made of several smaller services. Tools list the parts and miss the whole, or the other way round."
+    pattern: "One Service for the umbrella, with hasOfferCatalog pointing to an OfferCatalog that lists each sub-service."
+    uses:
+      - type: Service
+        properties: [name, provider, hasOfferCatalog]
+      - type: OfferCatalog
+        properties: [name, itemListElement]
+      - type: Offer
+        properties: [itemOffered]
+    visible_sentence_says: "The umbrella service by name, and the list of what it includes, on one page."
+    sentence_template: "<umbrella service> includes <sub-service>, <sub-service> and <sub-service>."
+    cannot_say: "No property says a service is made of other services. hasPart applies only to creative works."
+    sources:
+      - "https://schema.org/hasOfferCatalog"
+      - "https://schema.org/OfferCatalog"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 6
+    id: more-than-one-type
+    name: "A business that fits more than one type, or none"
+    the_case: "No single schema.org type describes the business, or two types both apply."
+    pattern: "The closest specific type. Where two types truly fit, both as a list. additionalType can point other readers to an outside definition."
+    uses:
+      - type: Organization
+        properties: [name, description, additionalType, knowsAbout]
+    visible_sentence_says: "What the business does, in its buyers' words, with each line of work named."
+    sentence_template: "<business name> does <first line of work> and <second line of work>."
+    cannot_say: "Many businesses have no type."
+    sources:
+      - "https://schema.org/additionalType"
+      - "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 7
+    id: no-public-price
+    name: "B2B products sold through distributors with no public price"
+    the_case: "A maker sells through distributors and publishes no price. Product markup that wants an offer does not fit."
+    pattern: "A Product with its manufacturer, its part numbers, and its specifications in additionalProperty. No invented price. Google's product snippet needs a review, a rating or an offer, so this page will not earn that snippet."
+    uses:
+      - type: Product
+        properties: [name, manufacturer, mpn, sku, additionalProperty]
+    visible_sentence_says: "Who makes the product, that it is sold through distributors, and how to ask for a price."
+    sentence_template: "<product name> is made by <maker> and sold through authorized distributors. Prices are given on request."
+    cannot_say: "No value says 'price on request' or 'sold only through distributors'."
+    sources:
+      - "https://schema.org/Product"
+      - "https://developers.google.com/search/docs/appearance/structured-data/product-snippet"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 8
+    id: questions-inside-articles
+    name: "Questions and answers inside an editorial page"
+    the_case: "An article holds a few questions and answers. Marking the whole page as a FAQ page misdescribes it."
+    pattern: "The page stays an Article. Each question in the body is a Question with its accepted answer, attached to the article with hasPart."
+    uses:
+      - type: Article
+        properties: [headline, hasPart]
+      - type: Question
+        properties: [name, acceptedAnswer]
+      - type: Answer
+        properties: [text]
+    visible_sentence_says: "Each question and its answer in the body, word for word as in the markup."
+    sentence_template: "<the question as asked>? <the answer in one or two sentences>."
+    cannot_say: "No agreed way to mark a block of questions inside an article. FAQPage describes a whole page."
+    sources:
+      - "https://schema.org/Question"
+      - "https://schema.org/FAQPage"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []
+
+  - number: 9
+    id: markup-added-by-javascript
+    name: "Markup added by JavaScript"
+    the_case: "The markup is added in the browser by JavaScript, so it is not in the HTML the server sends."
+    pattern: "Put the JSON-LD in the HTML the server sends. Google can process markup added by JavaScript when it renders a page. None of the major AI crawlers in Vercel's study rendered JavaScript."
+    uses: []
+    visible_sentence_says: "The same facts, in text that is also in the server's HTML."
+    sentence_template: ""
+    cannot_say: "Nothing is missing from the vocabulary. The limit is in the crawlers."
+    sources:
+      - "https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript"
+      - "https://vercel.com/blog/the-rise-of-the-ai-crawler"
+    tested:
+      status: not tested
+      evidence: "No controlled before and after test yet."
+      sources: []

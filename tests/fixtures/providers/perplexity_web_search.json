@@ -1,0 +1,67 @@
+{
+  "_note": "Not a real capture. Built by hand from the documented reply format on 2026-12-29. The business, pages and IDs are made up.",
+  "_docs": [
+    "https://docs.perplexity.ai/api-reference/agent-post",
+    "https://docs.perplexity.ai/docs/agent-api/tools/web-search"
+  ],
+  "response": {
+    "id": "resp_made_up_1",
+    "object": "response",
+    "created_at": 1798500000,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "model": "perplexity/sonar",
+    "output": [
+      {
+        "type": "search_results",
+        "queries": [
+          "Desert Ridge Mechanical Palm Desert cities served"
+        ],
+        "results": [
+          {
+            "id": 1,
+            "url": "https://example-regional-trades.com/locations/palm-desert/",
+            "title": "Palm Desert branch",
+            "snippet": "We serve Cathedral City and Rancho Mirage.",
+            "date": "2026-12-01",
+            "last_updated": "2026-12-20",
+            "source": "web"
+          },
+          {
+            "id": 2,
+            "url": "https://trades-directory.example/desert-ridge",
+            "title": "Desert Ridge Mechanical",
+            "snippet": "We serve Cathedral City and Rancho Mirage.",
+            "date": "2026-12-01",
+            "last_updated": "2026-12-20",
+            "source": "web"
+          }
+        ]
+      },
+      {
+        "id": "msg_made_up_1",
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Desert Ridge Mechanical's Palm Desert branch serves Cathedral City and Rancho Mirage.[1]",
+            "annotations": []
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 900,
+      "output_tokens": 60,
+      "total_tokens": 960,
+      "tool_calls_details": {
+        "search_web": {
+          "invocation": 1
+        }
+      }
+    }
+  }
+}

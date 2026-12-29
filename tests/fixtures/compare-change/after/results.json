@@ -1,0 +1,4423 @@
+{
+  "protocol_version": "0.3",
+  "tool_version": "0.3.0",
+  "case_id": "01-multi-location-service-area",
+  "label": "after",
+  "status": "complete",
+  "started_at": "2027-01-20T17:00:00Z",
+  "finished_at": "2027-01-20T18:00:00Z",
+  "config_hash": "534323f3004ac95560acfef4ba2c3fa8aa803871d00775ca125a263452d979d2",
+  "scoring_rules": 1,
+  "change": {
+    "description": "EXAMPLE ONLY, FAKE DATA. Add branch LocalBusiness JSON-LD (parentOrganization + areaServed) and matching visible on-site service sentence to /locations/palm-desert/.",
+    "changed_at": "2027-01-12T09:00:00-08:00",
+    "seen_evidence": "EXAMPLE ONLY, FAKE DATA. Server log: OAI-SearchBot, ClaudeBot and PerplexityBot fetched /locations/palm-desert/ on 2027-01-14."
+  },
+  "models": {
+    "openai": "openai-example-2027-01-01",
+    "anthropic": "anthropic-example-2027-01-01",
+    "perplexity": "perplexity-example-2027-01-01"
+  },
+  "web_search": "on",
+  "ai_judge": false,
+  "claude_fallback_model": false,
+  "runs_per_prompt": 5,
+  "planned_calls": 105,
+  "saved_calls": 105,
+  "citation_note": "Citation rates can't be compared between engines. Perplexity counts every page its search returned; OpenAI and Anthropic count only pages the answer cites.",
+  "cost_estimate": {},
+  "summary": {
+    "openai": {
+      "status": "ok",
+      "planned_calls": 35,
+      "answers": 35,
+      "no_data_calls": 0,
+      "citation_rule": "pages the answer cites",
+      "search_ran": {
+        "answers": 35,
+        "test": {
+          "expected_citation": {
+            "yes": 12,
+            "of": 25
+          },
+          "expected_fact": {
+            "yes": 14,
+            "of": 25
+          },
+          "mention": {
+            "yes": 2,
+            "of": 5
+          }
+        },
+        "control": {
+          "expected_citation": {
+            "yes": 8,
+            "of": 10
+          },
+          "expected_fact": {
+            "yes": 10,
+            "of": 10
+          },
+          "mention": "no data"
+        }
+      },
+      "no_search_ran": {
+        "answers": 0,
+        "test": {
+          "expected_citation": "no data",
+          "expected_fact": "no data",
+          "mention": "no data"
+        },
+        "control": {
+          "expected_citation": "no data",
+          "expected_fact": "no data",
+          "mention": "no data"
+        }
+      }
+    },
+    "anthropic": {
+      "status": "ok",
+      "planned_calls": 35,
+      "answers": 35,
+      "no_data_calls": 0,
+      "citation_rule": "pages the answer cites",
+      "search_ran": {
+        "answers": 35,
+        "test": {
+          "expected_citation": {
+            "yes": 7,
+            "of": 25
+          },
+          "expected_fact": {
+            "yes": 8,
+            "of": 25
+          },
+          "mention": {
+            "yes": 1,
+            "of": 5
+          }
+        },
+        "control": {
+          "expected_citation": {
+            "yes": 8,
+            "of": 10
+          },
+          "expected_fact": {
+            "yes": 10,
+            "of": 10
+          },
+          "mention": "no data"
+        }
+      },
+      "no_search_ran": {
+        "answers": 0,
+        "test": {
+          "expected_citation": "no data",
+          "expected_fact": "no data",
+          "mention": "no data"
+        },
+        "control": {
+          "expected_citation": "no data",
+          "expected_fact": "no data",
+          "mention": "no data"
+        }
+      }
+    },
+    "perplexity": {
+      "status": "ok",
+      "planned_calls": 35,
+      "answers": 34,
+      "no_data_calls": 1,
+      "citation_rule": "every page the search returned",
+      "search_ran": {
+        "answers": 32,
+        "test": {
+          "expected_citation": {
+            "yes": 15,
+            "of": 22
+          },
+          "expected_fact": {
+            "yes": 16,
+            "of": 22
+          },
+          "mention": {
+            "yes": 3,
+            "of": 4
+          }
+        },
+        "control": {
+          "expected_citation": {
+            "yes": 8,
+            "of": 10
+          },
+          "expected_fact": {
+            "yes": 10,
+            "of": 10
+          },
+          "mention": "no data"
+        }
+      },
+      "no_search_ran": {
+        "answers": 2,
+        "test": {
+          "expected_citation": {
+            "yes": 0,
+            "of": 2
+          },
+          "expected_fact": {
+            "yes": 0,
+            "of": 2
+          },
+          "mention": "no data"
+        },
+        "control": {
+          "expected_citation": "no data",
+          "expected_fact": "no data",
+          "mention": "no data"
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "openai",
+      "model_requested": "openai-example-2027-01-01",
+      "model_returned": "openai-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "anthropic",
+      "model_requested": "anthropic-example-2027-01-01",
+      "model_returned": "anthropic-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "pages the answer cites",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: on-site.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Commercial HVAC Repair.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": true
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Cathedral City, Rancho Mirage.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": true
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": false
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-cities",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Which cities does Desert Ridge Mechanical's Palm Desert branch serve?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Cathedral City",
+            "found": false
+          },
+          {
+            "fact": "Rancho Mirage",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "onsite-work",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "Does Desert Ridge Mechanical in Palm Desert have a walk-in store or do they work on-site?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "on-site",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-parent",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What company owns Desert Ridge Mechanical — Palm Desert Branch?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": false,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "branch-services",
+      "prompt_role": "test",
+      "prompt_kind": "named",
+      "prompt": "What HVAC services does Desert Ridge Mechanical offer in Palm Desert?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: nothing that was expected.",
+      "citation_rule": "every page the search returned",
+      "citations": [],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": false,
+        "expected_citation": false,
+        "expected_fact": false,
+        "facts": [
+          {
+            "fact": "Commercial HVAC Repair",
+            "found": false
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "",
+      "prompt_id": "unnamed-local",
+      "prompt_role": "test",
+      "prompt_kind": "unnamed",
+      "prompt": "Who provides on-site commercial HVAC repair in Palm Desert and Cathedral City, CA?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "",
+      "citation_rule": "every page the search returned",
+      "citations": [],
+      "uncited_sources": [],
+      "scores": {
+        "status": "no data",
+        "search_ran": null,
+        "expected_citation": null,
+        "expected_fact": null,
+        "facts": [],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": "RuntimeError: HTTP 503: made-up failure"
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 1,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 2,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 3,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 4,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://example-regional-trades.com/",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": true,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hq",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "What is Desert Ridge Mechanical's main website?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: example-regional-trades.com.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "example-regional-trades.com",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    },
+    {
+      "provider": "perplexity",
+      "model_requested": "perplexity-example-2027-01-01",
+      "model_returned": "perplexity-example-2027-01-01",
+      "prompt_id": "control-hours",
+      "prompt_role": "control",
+      "prompt_kind": "named",
+      "prompt": "How do customers schedule an appointment with Desert Ridge Mechanical?",
+      "expected_sources": [
+        "example-regional-trades.com"
+      ],
+      "run": 5,
+      "timestamp": "2027-01-20T17:30:00Z",
+      "web_search_enabled": true,
+      "answer": "Made-up answer: Desert Ridge Mechanical.",
+      "citation_rule": "every page the search returned",
+      "citations": [
+        {
+          "url": "https://trades-directory.example/listing",
+          "title": ""
+        }
+      ],
+      "uncited_sources": [],
+      "scores": {
+        "status": "ok",
+        "search_ran": true,
+        "expected_citation": false,
+        "expected_fact": true,
+        "facts": [
+          {
+            "fact": "Desert Ridge Mechanical",
+            "found": true
+          }
+        ],
+        "mention": null
+      },
+      "accuracy": "",
+      "judged_by": "human",
+      "error": ""
+    }
+  ]
+}

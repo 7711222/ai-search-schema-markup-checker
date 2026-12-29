@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Made-up page for tests. The company, people, prices and addresses don't exist. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fernquill Roofing</title>
+<link rel="canonical" href="https://fernquill-roofing.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RoofingContractor",
+      "@id": "https://fernquill-roofing.example/#organization",
+      "name": "Fernquill Roofing",
+      "url": "https://fernquill-roofing.example/",
+      "telephone": "+1-503-555-0148",
+      "email": "office@fernquill-roofing.example",
+      "foundingDate": "1998",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1200 NW Marine Dr",
+        "addressLocality": "Astoria",
+        "addressRegion": "OR",
+        "postalCode": "97103-4410"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fernquill-roofing.example/#inspection",
+      "name": "Roof inspection",
+      "provider": { "@id": "https://fernquill-roofing.example/#organization" },
+      "offers": { "@type": "Offer", "price": "1200.00", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<h1>Fernquill Roofing</h1>
+<p>Call (503) 555-0199 or write office@fernquill-roofing.example. Our shop is at 1200 NW Marine Drive, Astoria, Oregon 97103.</p>
+<p>A full roof inspection costs $1,500.</p>
+<p>We repair and replace roofs on homes and small shops near the coast. Every job starts with a visit, a written price and
+photographs of what we found. We carry the old roof away, sweep the yard for nails, and come back after the first big storm to
+make sure everything held.</p>
+</body>
+</html>

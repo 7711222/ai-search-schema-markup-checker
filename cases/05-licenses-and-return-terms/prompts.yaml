@@ -1,0 +1,47 @@
+protocol_version: "0.3"
+case_id: "05-licenses-and-return-terms"
+status: "stub_not_tested"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "Add hasCredential, identifier (PropertyValue), and hasMerchantReturnPolicy JSON-LD plus visible license sentence with CSLB link and 30-day return sentence."
+  changed_at: ""
+  seen_evidence: ""
+prompts:
+  - id: license-number
+    role: test
+    kind: named
+    text: "What is Mesa Solar & Roofing Supply's California contractor license number?"
+    expected_facts:
+      - "999999-EXAMPLE"
+      - "CSLB"
+    expected_sources:
+      - "example-mesa-supply.com"
+  - id: return-window
+    role: test
+    kind: named
+    text: "What is the return policy for Mesa Solar & Roofing Supply?"
+    expected_facts:
+      - "30 days"
+    expected_sources:
+      - "example-mesa-supply.com"
+  - id: control-site
+    role: control
+    kind: named
+    text: "What is Mesa Solar & Roofing Supply's website?"
+    expected_facts:
+      - "example-mesa-supply.com"
+    expected_sources:
+      - "example-mesa-supply.com"
+  - id: control-state
+    role: control
+    kind: named
+    text: "Which state does Mesa Solar & Roofing Supply operate in?"
+    expected_facts:
+      - "California"
+    expected_sources:
+      - "example-mesa-supply.com"

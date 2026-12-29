@@ -1,0 +1,11 @@
+# TEMPLATE — Copy this folder to create a new hard case.
+# Status: TEMPLATE (not tested)
+case_id: "00-replace-me"
+status: "stub_not_tested"
+entity:
+  name: "[CONFIRM WITH OWNER: Legal or Brand Name]"
+  url: "https://example.com"
+  page_url: "https://example.com/example-page/"
+  description: "[CONFIRM WITH OWNER: Plain one-sentence description]"
+notes:
+  - "Never invent facts. Mark anything unknown as [CONFIRM WITH OWNER]."

@@ -1,0 +1,57 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example-harborline-electric.com/#organization",
+  "name": "Harborline Industrial Electrical",
+  "url": "https://example-harborline-electric.com",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Harborline Industrial Electrical Services",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "Commercial & Industrial Division",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "480V Switchgear Installation",
+              "serviceType": "Commercial and industrial electrical installation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Warehouse Lighting Retrofits",
+              "serviceType": "Commercial lighting retrofit"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Emergency Generator Division",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Standby Generator Commissioning",
+              "serviceType": "Industrial backup power commissioning"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Annual Load-Bank Testing",
+              "serviceType": "Generator load-bank testing"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

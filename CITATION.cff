@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: AI Search Schema Markup Checker
+authors:
+  - family-names: Strozier
+    given-names: John
+    website: https://johnstrozier.com
+abstract: A toolkit and hard-case library for checking what a website tells machines about the business behind it, and for testing whether a change altered AI answers.
+keywords:
+  - schema markup
+  - structured data
+  - JSON-LD
+  - schema.org
+  - AI search
+contact:
+  - name: John Strozier
+    website: https://johnstrozier.com
+# The public repository is not published yet. Its address will be added here when it exists:
+# REPO-ADDRESS-NOT-PUBLISHED-YET

@@ -1,0 +1,55 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://example-regional-trades.com/#organization",
+      "name": "Desert Ridge Mechanical",
+      "url": "https://example-regional-trades.com"
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://example-regional-trades.com/locations/palm-desert/#localbusiness",
+      "name": "Desert Ridge Mechanical — Palm Desert Branch",
+      "url": "https://example-regional-trades.com/locations/palm-desert/",
+      "parentOrganization": {
+        "@id": "https://example-regional-trades.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "74100 Example Way, Suite 102",
+        "addressLocality": "Palm Desert",
+        "addressRegion": "CA",
+        "postalCode": "92260",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        "Palm Desert, CA",
+        "Cathedral City, CA",
+        "Rancho Mirage, CA"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Palm Desert On-Site Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commercial HVAC Repair",
+              "serviceType": "On-site commercial HVAC repair"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Preventive Maintenance Agreements",
+              "serviceType": "On-site HVAC preventive maintenance"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Hard Case 04: Tiered pricing, price ranges, or quote-based ("call for estimate") pricing
+# Status: STUB — FICTIONAL DEMO DATA, NOT YET LIVE-TESTED
+case_id: "04-tiered-or-non-public-pricing"
+status: "stub_not_tested"
+schema_org_limitation: "Flat Offer.price fails for custom-quoted or ranged B2B work; omitting Offer/PriceSpecification lets AI quote a competitor's pricing."
+service:
+  provider_name: "Clearwater Compliance Audits"
+  provider_id: "https://example-clearwater-audits.com/#organization"
+  page_url: "https://example-clearwater-audits.com/pricing/"
+  tiers:
+    - name: "Baseline Diagnostic Audit"
+      min_price: 2500
+      max_price: 4500
+      currency: "USD"
+      unit_text: "per engagement"
+      note: "Fixed scope for firms under 50 employees."
+    - name: "Enterprise Multi-Site Remediation"
+      pricing_model: "Custom quote after scoping call (typical engagements start at $12,000 USD)"
+      min_price: 12000
+      currency: "USD"
+      unit_text: "per engagement"

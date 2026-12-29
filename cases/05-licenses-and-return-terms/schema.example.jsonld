@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example-mesa-supply.com/#organization",
+  "name": "Mesa Solar & Roofing Supply",
+  "url": "https://example-mesa-supply.com",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "C-39 Roofing Contractor License",
+    "recognizedBy": {
+      "@type": "Organization",
+      "name": "Contractors State License Board (CSLB)",
+      "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+    },
+    "validIn": {
+      "@type": "AdministrativeArea",
+      "name": "California"
+    }
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "California CSLB License Number",
+    "value": "999999-EXAMPLE",
+    "url": "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+  },
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "US",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 30
+  },
+  "termsOfService": "https://example-mesa-supply.com/terms/"
+}

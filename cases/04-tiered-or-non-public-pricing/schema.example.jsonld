@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://example-clearwater-audits.com/pricing/#service",
+  "name": "Compliance Diagnostic & Remediation Services",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://example-clearwater-audits.com/#organization",
+    "name": "Clearwater Compliance Audits"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Baseline Diagnostic Audit",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "minPrice": 2500,
+        "maxPrice": 4500,
+        "priceCurrency": "USD",
+        "unitText": "per engagement"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Enterprise Multi-Site Remediation",
+      "description": "Custom quote required after scoping call.",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "minPrice": 12000,
+        "priceCurrency": "USD",
+        "unitText": "per engagement"
+      }
+    }
+  ]
+}

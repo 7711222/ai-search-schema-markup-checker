@@ -1,0 +1,31 @@
+# Page-type defaults for the site-wide schema plan (proof bible / proof plan).
+# Every type below exists in catalog/schemaorg-terms.json.
+page_types_version: "0.1"
+page_types:
+  - page_type: home
+    use: [Organization, WebSite, WebPage]
+    main_entity: organization
+  - page_type: about
+    use: [AboutPage]
+    main_entity: organization
+  - page_type: person
+    use: [ProfilePage, Person]
+    main_entity: person
+  - page_type: contact
+    use: [ContactPage]
+    main_entity: organization
+  - page_type: hub
+    use: [CollectionPage, BreadcrumbList]
+    main_entity: none
+  - page_type: location
+    use: [LocalBusiness, BreadcrumbList]
+    main_entity: location
+  - page_type: service
+    use: [Service, BreadcrumbList]
+    main_entity: service
+  - page_type: product
+    use: [Product, BreadcrumbList]
+    main_entity: product
+  - page_type: article
+    use: [Article, BreadcrumbList]
+    main_entity: article

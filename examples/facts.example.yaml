@@ -1,0 +1,64 @@
+# Made-up business for tests and examples. It is not a real company.
+# Every entity carries where its facts came from (source) and whether the owner confirmed them (status).
+# source: owner, or a URL on the owner's own site. status: confirmed or unsure.
+# unsure: the fields of that entity the owner has not confirmed yet.
+# An unsure field, or a whole entity marked unsure, is left out of the markup until the owner confirms it.
+facts_version: "0.1"
+site: "https://example.com"
+
+organization:
+  id: "https://example.com/#organization"
+  type: Organization
+  name: "Example Pump Service"
+  legal_name: "Example Pump Service, Inc."
+  alternate_names: ["Example Pumps"]
+  description: "Example Pump Service repairs industrial pumps."
+  home_url: "/"
+  not_to_be_confused_with:
+    - name: "Example Pump Supply"
+      note: "a separate company that sells pump parts"
+  same_as:
+    - "https://www.linkedin.com/company/example-pump-service"
+  source: owner
+  status: confirmed
+
+locations:
+  - id: "https://example.com/locations/northtown/#location"
+    name: "Example Pump Service Northtown"
+    home_url: "/locations/northtown/"
+    street: "100 Example Street"
+    city: "Northtown"
+    region: "EX"
+    postal_code: "00000"
+    telephone: "+1-555-0100"
+    source: owner
+    status: confirmed
+  - id: "https://example.com/locations/southtown/#location"
+    name: "Example Pump Service Southtown"
+    home_url: "/locations/southtown/"
+    street: "200 Example Road"
+    city: "Southtown"
+    region: "EX"
+    postal_code: "00001"
+    telephone: "+1-555-0101"
+    source: "https://example.com/locations/southtown/"
+    status: confirmed
+    unsure: [telephone]
+    unsure_note: "The page and the footer show different phone numbers."
+
+people:
+  - id: "https://example.com/about/founder/#person"
+    name: "Pat Example"
+    role: "founder"
+    home_url: "/about/founder/"
+    works_for: "https://example.com/#organization"
+    source: owner
+    status: confirmed
+
+services:
+  - id: "https://example.com/services/pump-repair/#service"
+    name: "Pump repair"
+    home_url: "/services/pump-repair/"
+    description: "Repair of industrial pumps at the customer's site or in the shop."
+    source: owner
+    status: confirmed

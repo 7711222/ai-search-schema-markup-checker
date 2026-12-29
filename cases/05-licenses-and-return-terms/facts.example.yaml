@@ -1,0 +1,22 @@
+# Hard Case 05: Statutory licenses, registration numbers, and return/warranty/cancellation terms
+# Status: STUB — FICTIONAL DEMO DATA, NOT YET LIVE-TESTED
+case_id: "05-licenses-and-return-terms"
+status: "stub_not_tested"
+schema_org_limitation: "Licenses have issuing agencies, jurisdictions, and expiry/verification dates; return and cancellation rules are often buried in PDFs and skipped by AI."
+organization:
+  name: "Mesa Solar & Roofing Supply"
+  url: "https://example-mesa-supply.com"
+  page_url: "https://example-mesa-supply.com/credentials-and-returns/"
+  id: "https://example-mesa-supply.com/#organization"
+license:
+  category: "C-39 Roofing Contractor License"
+  number: "999999-EXAMPLE"
+  issuing_authority: "Contractors State License Board (CSLB)"
+  registry_url: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx"
+  jurisdiction: "California"
+  last_verified: "2026-12-01"
+return_policy:
+  applicable_country: "US"
+  return_window_days: 30
+  summary: "Unopened stocked materials may be returned within 30 days of delivery for a full refund; custom-cut orders are non-returnable."
+  terms_url: "https://example-mesa-supply.com/terms/"

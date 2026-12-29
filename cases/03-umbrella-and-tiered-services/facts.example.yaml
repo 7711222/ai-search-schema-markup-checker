@@ -1,0 +1,21 @@
+# Hard Case 03: Umbrella / multi-practice or tiered services
+# Status: STUB — FICTIONAL DEMO DATA, NOT YET LIVE-TESTED
+case_id: "03-umbrella-and-tiered-services"
+status: "stub_not_tested"
+schema_org_limitation: "Flat service lists cause AI engines to merge distinct divisions or assume a firm offers services it explicitly excludes."
+organization:
+  name: "Harborline Industrial Electrical"
+  url: "https://example-harborline-electric.com"
+  page_url: "https://example-harborline-electric.com/services/"
+  id: "https://example-harborline-electric.com/#organization"
+divisions:
+  - name: "Commercial & Industrial Division"
+    services:
+      - "480V Switchgear Installation"
+      - "Warehouse Lighting Retrofits"
+  - name: "Emergency Generator Division"
+    services:
+      - "Standby Generator Commissioning"
+      - "Annual Load-Bank Testing"
+explicit_exclusions:
+  - "Does not perform residential single-family home wiring."

@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example-summit-advisory.com/#organization",
+  "name": "Summit Valley Advisory",
+  "legalName": "Summit Valley Advisory Group, LLC",
+  "alternateName": "Redwood Tax & Exit Advisors",
+  "url": "https://example-summit-advisory.com",
+  "disambiguatingDescription": "B2B succession advisory firm in Phoenix, AZ that acquired Redwood Tax & Exit Advisors in 2024. Not affiliated with Summit Valley Financial Planners in Denver, CO.",
+  "sameAs": [
+    "https://www.linkedin.com/company/example-summit-valley-advisory"
+  ]
+}

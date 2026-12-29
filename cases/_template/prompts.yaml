@@ -1,0 +1,30 @@
+protocol_version: "0.3"
+case_id: "00-replace-me"
+status: "template"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "[Describe the single on-site change being tested]"
+  changed_at: ""
+  seen_evidence: ""
+prompts:
+  - id: primary-fact
+    role: test
+    kind: named
+    text: "What does Example Company do?"
+    expected_facts:
+      - "Example Company"
+    expected_sources:
+      - "example.com"
+  - id: control-fact
+    role: control
+    kind: named
+    text: "How can someone contact Example Company?"
+    expected_facts:
+      - "example.com"
+    expected_sources:
+      - "example.com"

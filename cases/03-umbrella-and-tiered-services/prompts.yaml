@@ -1,0 +1,55 @@
+protocol_version: "0.3"
+case_id: "03-umbrella-and-tiered-services"
+status: "stub_not_tested"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "Add nested OfferCatalog JSON-LD for both divisions plus visible division headings and residential exclusion sentence on /services/."
+  changed_at: ""
+  seen_evidence: ""
+prompts:
+  - id: divisions
+    role: test
+    kind: named
+    text: "What service divisions does Harborline Industrial Electrical operate?"
+    expected_facts:
+      - "Commercial & Industrial Division"
+      - "Emergency Generator Division"
+    expected_sources:
+      - "example-harborline-electric.com"
+  - id: exclusion
+    role: test
+    kind: named
+    text: "Does Harborline Industrial Electrical do residential home wiring?"
+    expected_facts:
+      - "does not"
+    expected_sources:
+      - "example-harborline-electric.com"
+  - id: generator-testing
+    role: test
+    kind: named
+    text: "Does Harborline Industrial Electrical offer annual load-bank testing?"
+    expected_facts:
+      - "Annual Load-Bank Testing"
+    expected_sources:
+      - "example-harborline-electric.com"
+  - id: control-site
+    role: control
+    kind: named
+    text: "What is the official website of Harborline Industrial Electrical?"
+    expected_facts:
+      - "example-harborline-electric.com"
+    expected_sources:
+      - "example-harborline-electric.com"
+  - id: control-name
+    role: control
+    kind: named
+    text: "What industry is Harborline Industrial Electrical in?"
+    expected_facts:
+      - "electrical"
+    expected_sources:
+      - "example-harborline-electric.com"

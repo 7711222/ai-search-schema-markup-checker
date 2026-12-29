@@ -1,0 +1,37 @@
+# List prices in US dollars, used only for the estimate `proof test --config` prints before it asks for a yes.
+# A model or price that isn't here is reported as "cost unknown", never guessed.
+checked: 2026-12-29
+
+models:
+  gpt-5.5-2026-04-23:
+    input_per_million: {usd: 5.00, source: "https://developers.openai.com/api/docs/models/gpt-5.5"}
+    output_per_million: {usd: 30.00, source: "https://developers.openai.com/api/docs/models/gpt-5.5"}
+    search_per_thousand: {usd: 10.00, source: "https://developers.openai.com/api/docs/pricing"}
+  gpt-6.3-astra:
+    input_per_million: {usd: 8.00, source: "https://developers.openai.com/api/docs/models/gpt-6.3-astra"}
+    output_per_million: {usd: 40.00, source: "https://developers.openai.com/api/docs/models/gpt-6.3-astra"}
+    search_per_thousand: {usd: 10.00, source: "https://developers.openai.com/api/docs/pricing"}
+  claude-opus-5-6:
+    input_per_million: {usd: 4.00, source: "https://platform.claude.com/docs/en/about-claude/pricing"}
+    output_per_million: {usd: 20.00, source: "https://platform.claude.com/docs/en/about-claude/pricing"}
+    search_per_thousand: {usd: 10.00, source: "https://platform.claude.com/docs/en/about-claude/pricing"}
+  perplexity/sonar:
+    input_per_million: {usd: 0.25, source: "https://docs.perplexity.ai/docs/agent-api/models"}
+    output_per_million: {usd: 2.50, source: "https://docs.perplexity.ai/docs/agent-api/models"}
+    search_per_thousand: {usd: 2.50, source: "https://docs.perplexity.ai/docs/getting-started/pricing"}
+
+# What one answer might use. No provider publishes an average, so these are assumptions, not measurements.
+# Claude's and Perplexity's low input figures are close to one-search sample replies in their docs. The rest is
+# assumed, with several searches on the high side. Claude is capped at 5 searches per request.
+# All input is priced at the full input rate, with no cache discount or surcharge.
+# Replace them with real numbers from the `usage` part of the saved raw replies after the first paid run.
+per_answer:
+  openai:
+    low: {searches: 1, input_tokens: 8000, output_tokens: 1000}
+    high: {searches: 5, input_tokens: 40000, output_tokens: 6000}
+  anthropic:
+    low: {searches: 1, input_tokens: 15000, output_tokens: 1000}
+    high: {searches: 5, input_tokens: 60000, output_tokens: 6000}
+  perplexity:
+    low: {searches: 1, input_tokens: 7000, output_tokens: 1000}
+    high: {searches: 3, input_tokens: 21000, output_tokens: 3000}

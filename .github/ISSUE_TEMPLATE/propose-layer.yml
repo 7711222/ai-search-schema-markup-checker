@@ -1,0 +1,90 @@
+name: Propose a proof layer
+description: Suggest a new way to give AI answers checkable proof.
+title: "[Layer]: "
+labels: ["new-layer"]
+body:
+  - type: input
+    id: layer_name
+    attributes:
+      label: Layer name
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of layer
+      description: Record means a third party holds the fact. On-site means the business publishes it. Access means it lets crawlers reach the pages.
+      options:
+        - Record
+        - On-site
+        - Access
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What does this layer prove?
+      description: Describe the claim and where an independent reader can verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: standard
+    attributes:
+      label: Official standard or registry links
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: How does a business add this layer?
+      description: Include a short example for visible text, structured data, or both.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What can a business truthfully change within 30 days?
+      description: Name the one change a test would make. If the business cannot change anything, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: vocabulary
+    attributes:
+      label: Proposed terms and definitions
+      description: Explain what schema.org already covers and what this layer adds.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence that LLMs use it
+      description: Link to sources, or write "none known." Separate evidence from vendor claims.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Before and after test
+      description: List the exact change, the prompts you would use, and one control prompt the change should not affect.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Privacy, abuse, and other limits
+    validations:
+      required: false
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Affiliation
+      description: Say if you work for or sell products from the organization behind this layer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License agreement
+      options:
+        - label: I agree to contribute this layer and its vocabulary under CC-BY 4.0.
+          required: true

@@ -1,0 +1,60 @@
+# AI Search Schema Markup Checker fact file. Fill it in once; `proof build` turns it into
+# JSON-LD plus the same facts in visible words.
+# Every fact you write here will appear on the page. Write nothing you wouldn't show a buyer.
+# The company below is made up.
+
+company:
+  name: Acme Valve Co
+  url: https://acme-valve.example/
+  # One plain sentence: what the company is and does.
+  description: Acme Valve Co makes industrial ball valves for water and chemical plants.
+  type: Organization            # any schema.org kind of Organization, e.g. Corporation
+  legal_name: Acme Valve Company, Inc.
+  alternate_names: [Acme Valves]
+  founded: 1987
+  telephone: +1-614-555-0142
+  email: sales@acme-valve.example
+  address:
+    street: 400 West Main Street
+    city: Columbus
+    region: OH
+    postal_code: "43215"
+    country: US
+  # Wikidata IDs for WHAT the company is (concepts), never a new item for the company.
+  concepts: [Q4830453]           # business
+  # The names AI tools mix up with yours, and how you differ.
+  not_to_be_confused_with:
+    - name: Acme Valve Repair
+      difference: a repair shop in Texas; Acme Valve Co makes valves and has no repair service
+  # The company's own pages elsewhere (sameAs). Not your own site.
+  profiles:
+    - https://www.linkedin.com/company/acme-valve-example
+  identifiers:
+    wikidata: ""                  # only if an item for the company already exists
+    lei: ""                       # Legal Entity Identifier, if you have one
+
+locations:
+  - name: Acme Valve Co Houston plant
+    address:
+      street: 12 Ship Channel Road
+      city: Houston
+      region: TX
+      postal_code: "77029"
+      country: US
+    telephone: +1-713-555-0170
+
+offerings:
+  - name: Industrial ball valves
+    description: Ball valves built to order for water, wastewater and chemical plants
+    concept: Q1517381            # ball valve
+    includes:
+      - Stainless steel ball valves
+      - Actuated ball valves
+
+# Key claims, one plain sentence each.
+claims:
+  - Acme Valve Co pressure-tests every valve before it ships.
+
+# Extra questions for `proof test`, in the words your buyers use.
+questions:
+  - Does Acme Valve Co repair valves?

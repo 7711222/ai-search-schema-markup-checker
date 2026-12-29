@@ -1,0 +1,48 @@
+protocol_version: "0.3"
+case_id: "04-tiered-or-non-public-pricing"
+status: "stub_not_tested"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "Add UnitPriceSpecification (minPrice/maxPrice) JSON-LD and matching visible pricing-tier sentences on /pricing/."
+  changed_at: ""
+  seen_evidence: ""
+prompts:
+  - id: baseline-price
+    role: test
+    kind: named
+    text: "How much does Clearwater Compliance Audits charge for a Baseline Diagnostic Audit?"
+    expected_facts:
+      - "2,500"
+      - "4,500"
+    expected_sources:
+      - "example-clearwater-audits.com"
+  - id: enterprise-price
+    role: test
+    kind: named
+    text: "What is the pricing for Clearwater Compliance Audits' Enterprise Multi-Site Remediation?"
+    expected_facts:
+      - "12,000"
+      - "custom quote"
+    expected_sources:
+      - "example-clearwater-audits.com"
+  - id: control-name
+    role: control
+    kind: named
+    text: "What does Clearwater Compliance Audits do?"
+    expected_facts:
+      - "Compliance"
+    expected_sources:
+      - "example-clearwater-audits.com"
+  - id: control-url
+    role: control
+    kind: named
+    text: "What is Clearwater Compliance Audits' website?"
+    expected_facts:
+      - "example-clearwater-audits.com"
+    expected_sources:
+      - "example-clearwater-audits.com"

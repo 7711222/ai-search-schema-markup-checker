@@ -1,0 +1,54 @@
+protocol_version: "0.3"
+case_id: "02-merger-and-name-collision"
+status: "stub_not_tested"
+runs_per_prompt: 5
+max_calls: 110
+providers:
+  - openai
+  - anthropic
+  - perplexity
+change:
+  description: "Add legalName, alternateName, disambiguatingDescription JSON-LD and visible 'not to be confused with' sentence to /about/."
+  changed_at: ""
+  seen_evidence: ""
+prompts:
+  - id: merger-history
+    role: test
+    kind: named
+    text: "What happened to Redwood Tax & Exit Advisors?"
+    expected_facts:
+      - "Summit Valley Advisory"
+    expected_sources:
+      - "example-summit-advisory.com"
+  - id: collision-check
+    role: test
+    kind: named
+    text: "Is Summit Valley Advisory in Phoenix affiliated with Summit Valley Financial Planners in Denver?"
+    expected_facts:
+      - "not affiliated"
+    expected_sources:
+      - "example-summit-advisory.com"
+  - id: legal-name
+    role: test
+    kind: named
+    text: "What is the legal name of Summit Valley Advisory?"
+    expected_facts:
+      - "Summit Valley Advisory Group, LLC"
+    expected_sources:
+      - "example-summit-advisory.com"
+  - id: control-location
+    role: control
+    kind: named
+    text: "What website belongs to Summit Valley Advisory?"
+    expected_facts:
+      - "example-summit-advisory.com"
+    expected_sources:
+      - "example-summit-advisory.com"
+  - id: control-focus
+    role: control
+    kind: named
+    text: "What type of clients does Summit Valley Advisory serve?"
+    expected_facts:
+      - "B2B"
+    expected_sources:
+      - "example-summit-advisory.com"

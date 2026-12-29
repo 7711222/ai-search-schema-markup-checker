@@ -1,0 +1,49 @@
+{
+  "_note": "Not a real capture. Built by hand from the documented reply format on 2026-12-29. The business, pages and IDs are made up.",
+  "_docs": [
+    "https://developers.openai.com/api/docs/guides/tools-web-search",
+    "https://developers.openai.com/api/reference/resources/responses/methods/create"
+  ],
+  "response": {
+    "id": "resp_made_up_1",
+    "object": "response",
+    "created_at": 1798500000,
+    "status": "incomplete",
+    "error": null,
+    "incomplete_details": {
+      "reason": "max_output_tokens"
+    },
+    "model": "gpt-5.5-2026-04-23",
+    "output": [
+      {
+        "type": "web_search_call",
+        "id": "ws_made_up_1",
+        "status": "completed",
+        "action": {
+          "type": "search",
+          "queries": [
+            "Desert Ridge Mechanical"
+          ]
+        }
+      },
+      {
+        "id": "msg_made_up_1",
+        "type": "message",
+        "status": "incomplete",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Desert Ridge Mechanical's Palm",
+            "annotations": []
+          }
+        ]
+      }
+    ],
+    "usage": {
+      "input_tokens": 900,
+      "output_tokens": 60,
+      "total_tokens": 960
+    }
+  }
+}
