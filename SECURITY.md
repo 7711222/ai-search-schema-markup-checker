@@ -44,4 +44,4 @@ What this tool blocks, what it can't, and what to do about the rest. We attacked
 
 ## Found a hole?
 
-Tell John Strozier privately, the same way you got this copy. Please don't post it in public until it's fixed. Send the steps and what happened, never a key or a client's private facts.
+[Report it privately on GitHub](https://github.com/7711222/ai-search-schema-markup-checker/security/advisories/new). Only John Strozier and the person reporting it can see it. Please don't post it in public until it's fixed. Send the steps and what happened, never a key or a client's private facts.

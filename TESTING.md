@@ -72,11 +72,13 @@ This prints the plan and sends nothing. Leave off `--dry-run` only if you want t
 
 ## What to send back
 
-Send it to John Strozier the same way you got this:
+Open a [new issue](https://github.com/7711222/ai-search-schema-markup-checker/issues/new/choose) and pick **Report a problem**. Tell us:
 
 1. The command you typed.
 2. What it printed, copied as text.
 3. What you expected instead.
 4. Your system (Mac, Windows or Linux) and what `proof --version` prints.
 
-**Never send an API key**, a `.env` file, or a client's private facts. Change the names first if you need to.
+**Issues are public.** Never post an API key, a `.env` file, or a client's name or private facts. Change the names first if you need to.
+
+Found a security hole? Don't open an issue. Report it privately: see [SECURITY.md](SECURITY.md#found-a-hole).

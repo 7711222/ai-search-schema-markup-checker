@@ -16,8 +16,7 @@ import yaml
 from .facts import FOUNDER, Address, Facts, Location, Offering, PlanEntity, PlanFacts, load_plan
 from .safety import SafeLoader
 
-# Where the credit line points. The repo isn't public yet, so this is John Strozier's profile;
-# change it to the repo address once that page exists.
+# Where the credit line points: John Strozier's GitHub profile.
 REPO_URL = "https://github.com/JohnStroz"
 WIKIDATA = "https://www.wikidata.org/wiki/"
 

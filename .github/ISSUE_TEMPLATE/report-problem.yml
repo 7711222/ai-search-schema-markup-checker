@@ -1,0 +1,31 @@
+name: Report a problem
+description: Something was wrong, missing or confusing. This is public, so leave out API keys and private client facts.
+title: "[Problem]: "
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: What did you type?
+      description: The command, copied as text.
+    validations:
+      required: true
+  - type: textarea
+    id: printed
+    attributes:
+      label: What did it print?
+      description: Copy it as text. Change any client's name first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: Mac, Windows or Linux, and what `proof --version` prints.
+    validations:
+      required: true
