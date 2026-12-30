@@ -13,7 +13,7 @@ from pathlib import Path
 import httpx
 from bs4 import UnicodeDammit
 
-from . import __version__, build, described, facts as factfile, identified, reachable, report, vocab
+from . import __version__, build, described, facts as factfile, identified, reachable, report, same_company, vocab
 from . import settings as settings_mod
 from .context import Context
 from .fetch import HttpFetcher
@@ -77,6 +77,7 @@ def _result(ctx: Context, url: str, checks: list[Check]) -> Result:
         tool_version=__version__,
         vocab_version=ctx.vocab.version,
         checks=checks,
+        companies=same_company.entries(ctx),
     )
 
 
@@ -296,7 +297,7 @@ def check_list_command(args) -> int:
         source.close()
     print("\n" + page_list.summary(done, chosen, page_list.ON_SCREEN))
     print(f"\nThis summary, in full: {folder / 'summary.txt'}")
-    if any(o.result and o.result.error_count for o in done.outcomes):
+    if any(o.result and o.result.error_count for o in done.outcomes) or any(f.severity == "error" for f in done.same_company()[0]):
         return 1
     return 2 if done.having(page_list.NOT_CHECKED) else 0
 

@@ -98,6 +98,7 @@ class Result:
     checks: list[Check]
     offline: bool = False  # read from a saved file
     notes: list[str] = field(default_factory=list)  # about the whole run
+    companies: list = field(default_factory=list, repr=False)  # this page's company entries, to compare with other pages
 
     def level_reached(self) -> int:
         """Levels are cumulative: level N needs every check at levels 0..N to have run with no errors.

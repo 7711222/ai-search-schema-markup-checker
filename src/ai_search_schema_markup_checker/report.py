@@ -112,6 +112,7 @@ def _side_by_side(check, verbose: bool) -> list[str]:
 
 def to_json(result: Result) -> str:
     data = {"promise": PROMISE, **asdict(result)}
+    del data["companies"]  # only used to compare pages, in the summary of a list
     known = result.level_known
     data["level_known"] = known
     data["level"] = result.level_reached() if known else None

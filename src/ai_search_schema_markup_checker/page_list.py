@@ -15,9 +15,10 @@ from urllib.parse import unquote, urlsplit
 from .context import site_key
 from .csv_reader import ListError, Row
 from .fetch import Fetcher, Page
-from .model import Result
+from .model import Finding, Result
 from .reachable import maybe_blocked
 from .report import PROMISE
+from .same_company import compare
 
 PAUSE = 1.0  # seconds between two requests
 GIVE_UP_AFTER = 3  # pages in a row that the site refuses or fails to answer
@@ -149,6 +150,10 @@ class Run:
     def having(self, state: str) -> list[Outcome]:
         return [o for o in self.outcomes if o.state == state]
 
+    def same_company(self) -> tuple[list[Finding], str]:
+        """Whether the checked pages describe the same company the same way."""
+        return compare({_path(o.url): o.result.companies for o in self.having(CHECKED)})
+
 
 def new_folder(site: str, wanted: str | None) -> Path:
     """A folder that didn't exist before, so no earlier report can be overwritten."""
@@ -266,6 +271,13 @@ def summary(done: Run, chosen: str, limit: int | None = None) -> str:
     if shared:
         lines += ["", "ABOUT THE WHOLE SITE (not counted again below, but repeated in each page's report)"]
         lines += [line for text in shared for line in _wrap(f"- {text}", "  ")]
+
+    if len(checked) > 1:
+        found, compared = done.same_company()
+        lines += ["", "THE SAME COMPANY ON EVERY PAGE", *_wrap(compared, "  ")]
+        lines += [line for f in sorted(found, key=lambda f: SEVERITIES.index(f.severity)) for line in _wrap(f"- {f.severity}: {f.message}", "  ")]
+        if not found and compared.startswith("Compared"):
+            lines += _wrap("No differences found in the @id, name, phone number, email address, street address or founding year.", "  ")
 
     lines += ["", "PAGES WITH THE MOST ERRORS FIRST"]
     ranked = sorted(checked, key=lambda o: (-_own(o, "error"), -_own(o, "warning")))

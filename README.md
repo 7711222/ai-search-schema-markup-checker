@@ -172,9 +172,17 @@ proof check --urls pages.csv --site https://your-site.example
 - If robots.txt doesn't load, it tries once more. If that fails too, the summary says so once, not on every page.
 - If the site refuses or doesn't answer three pages in a row, it stops and lists the pages it didn't check.
 
-The summary shows the pages with the most errors first, then problems that repeat ("40 of 57 pages"), then the pages it couldn't check, which never count as passing. There's no score for the whole site, because one number would hide which pages need work.
+When the list has two or more pages, the summary has a section called **the same company on every page**. It compares what the labels on each page say about the company that owns the site:
 
-Every run gets its own new folder in `check-reports/`, with the summary and a full report for each page. Earlier reports are never overwritten. The exit code is 1 if any page has an error, 2 if some pages couldn't be checked or the list can't be used, and 0 otherwise.
+- **Error:** the name, legal name, phone number, email address, street address or founding year differs from page to page.
+- **Warning:** the company has more than one `@id`, or an `@id` such as `#organization` that is a different one on every page. Also when only the company ending differs, such as "LLC".
+- **By hand:** entries that look like separate branches but all use the home page as their address.
+
+The version on the most pages comes first, so the odd one out is easy to see. The same fact written another way doesn't count as a difference. A page that only points to the company's `@id` has no facts to compare, and the summary says which pages were left out.
+
+After that it shows the pages with the most errors first, then problems that repeat ("40 of 57 pages"), then the pages it couldn't check, which never count as passing. There's no score for the whole site, because one number would hide which pages need work.
+
+Every run gets its own new folder in `check-reports/`, with the summary and a full report for each page. Earlier reports are never overwritten. The exit code is 1 if any page has an error or the pages disagree about the company, 2 if some pages couldn't be checked or the list can't be used, and 0 otherwise.
 
 ### Check a saved page, offline
 
@@ -206,6 +214,7 @@ If the site refuses the tool (HTTP 403, for example), that's a warning. A firewa
 - Two prices swapped between products on the same page. It looks for each price anywhere on the page.
 - A fact in a description that says something different in other words.
 - Labels in older formats (microdata and RDFa).
+- Which version is right when two pages disagree about the company. It shows both.
 - Problems on pages you didn't check.
 
 ## Levels
