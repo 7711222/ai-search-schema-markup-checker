@@ -406,5 +406,3 @@ Every check cites its source in the report.
 - Code, including the command and the tests: [MIT](LICENSE-CODE), copyright John Strozier.
 - Catalog, specification, hard-case library, layer pages and skill files: [CC BY 4.0](LICENSE-SPEC), with credit to John Strozier.
 - `catalog/schemaorg-terms.json` is a list of names made from schema.org's vocabulary. schema.org licenses its schemas under the Creative Commons Attribution-ShareAlike License (version 3.0): https://schema.org/docs/terms.html
-
-The older `LICENSE` file is the Apache-2.0 text that came with the original tool. The licenses above are the ones that apply.
