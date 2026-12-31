@@ -62,9 +62,36 @@ class SafeLoader(_NoAliases, yaml.SafeLoader):
     pass
 
 
+_NUMBER = re.compile(r"0[xX][0-9a-fA-F]*|[0-9]+")
+
+
+def _numeric_ipv4(host: str) -> ipaddress.IPv4Address | None:
+    """An IPv4 address written as plain numbers: 2130706433, 0x7f000001, 0177.0.0.1 or 127.1.
+
+    Mac and Linux open these as addresses and Windows may not, so the answer must not depend on the computer.
+    """
+    parts = host.split(".")
+    if len(parts) > 1 and parts[-1] == "":
+        parts.pop()  # one dot at the end is allowed
+    if not 1 <= len(parts) <= 4 or not all(_NUMBER.fullmatch(part) for part in parts):
+        return None
+    try:
+        numbers = [int(part[2:] or "0", 16) if part[:2].lower() == "0x"
+                   else int(part, 8) if len(part) > 1 and part[0] == "0" else int(part) for part in parts]
+    except ValueError:  # 08 and 09 are not octal numbers
+        return None
+    *first, last = numbers
+    if any(number > 255 for number in first) or last >= 256 ** (4 - len(first)):
+        return None
+    return ipaddress.IPv4Address(last + sum(number << (8 * (3 - place)) for place, number in enumerate(first)))
+
+
 def private_address(url: str) -> bool:
     """The address is this computer or its own network, not the public web."""
     parts = urlsplit(url)
+    literal = _numeric_ipv4(parts.hostname or "")
+    if literal is not None and (not literal.is_global or literal.is_multicast):
+        return True
     try:
         found = socket.getaddrinfo(parts.hostname, parts.port or 80, type=socket.SOCK_STREAM)
     except (OSError, UnicodeError):

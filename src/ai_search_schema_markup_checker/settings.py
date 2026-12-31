@@ -145,8 +145,11 @@ def read_env_file(path: str | Path) -> dict[str, str]:
     return found
 
 
+_PERMISSION_BITS = os.name != "nt"  # Windows has none, so a file's mode says nothing about who can read it
+
+
 def _too_open(path: Path) -> list[str]:
-    if path.stat().st_mode & (stat.S_IRGRP | stat.S_IROTH):
+    if _PERMISSION_BITS and path.stat().st_mode & (stat.S_IRGRP | stat.S_IROTH):
         return [f"{path} can be read by other users on this computer. Run: chmod 600 {path}"]
     return []
 

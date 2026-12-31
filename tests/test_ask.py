@@ -220,7 +220,7 @@ def test_requests_match_each_vendor(tmp_path, schema, clients, apis):
 
 def test_report_shows_rates_ranges_and_denominator(tmp_path, schema, clients):
     folder, questions, configs, calls = run_example(tmp_path, schema, clients)
-    report = (folder / "report.md").read_text()
+    report = (folder / "report.md").read_text(encoding="utf-8")
     assert f"= **{calls} answers**" in report
     assert "| Founding year | 4 | 8 | 6 | 0 | 4 of 18 | 0/4 to 4/4 |" in report
     assert "| Claim 1 | 0 | 0 | 0 | 24 | needs a person |  |" in report  # unsure isn't counted as wrong
@@ -281,7 +281,8 @@ def test_settings_from_env_and_file(tmp_path):
     assert "k1" not in repr(empty)
     path = tmp_path / "proof.local.yaml"
     assert settings.write_template(path)
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
+    if os.name != "nt":  # Windows has no such permission bits
+        assert stat.S_IMODE(os.stat(path).st_mode) == 0o600
     assert not settings.write_template(path)
     data = yaml.safe_load(path.read_text())
     data["engines"]["gemini"]["api_key"] = "g1"
@@ -292,7 +293,8 @@ def test_settings_from_env_and_file(tmp_path):
     loaded = settings.load(path, env={"XDG_CONFIG_HOME": str(tmp_path)})
     assert [e.name for e in loaded.active()] == ["gemini"] and loaded.engines["gemini"].model == "gemini-3.6-flash"
     assert loaded.repeats == 5
-    assert loaded.warnings and "chmod 600" in loaded.warnings[0]
+    if os.name != "nt":  # Windows has no such permission bits, so there is nothing to warn about
+        assert loaded.warnings and "chmod 600" in loaded.warnings[0]
 
 
 def test_nothing_is_sent_without_confirmation(tmp_path, monkeypatch, apis, clients):

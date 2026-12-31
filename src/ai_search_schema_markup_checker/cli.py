@@ -103,7 +103,23 @@ PLANNED = {
 }
 
 
+def _utf8_output() -> None:
+    """Write as UTF-8 where the screen or file would otherwise refuse a character.
+
+    Before Python 3.15, Windows gives saved or piped output an old encoding that can't hold most non-English
+    text, so a page with such text ended the run with an error. Python 3.15 writes UTF-8 by default, and this
+    does the same on older versions. An encoding the user chose with PYTHONIOENCODING is left alone.
+    """
+    if os.environ.get("PYTHONIOENCODING"):
+        return
+    for stream in (sys.stdout, sys.stderr):
+        encoding = (getattr(stream, "encoding", None) or "").lower().replace("-", "").replace("_", "")
+        if encoding != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_output()
     try:
         return _main(argv)
     except RecursionError:

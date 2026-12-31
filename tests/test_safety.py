@@ -1,7 +1,10 @@
 """Hostile pages, fact files, lists and drafts. Nothing here goes online."""
 
 import gzip
+import io
+import ipaddress
 import json
+import sys
 import time
 
 import httpx
@@ -39,9 +42,34 @@ def labels(**extra):
 
 @pytest.mark.parametrize("url", ["http://127.0.0.1/", "http://localhost:3000/", "http://10.0.0.1/", "http://192.168.1.1/admin",
                                  "http://169.254.169.254/latest/meta-data/", "http://[::1]/", "http://[::ffff:127.0.0.1]/", "http://0.0.0.0/",
-                                 "http://2130706433/", "http://100.64.0.1/"])
+                                 "http://2130706433/", "http://100.64.0.1/", "http://0x7f000001/", "http://127.1/",
+                                 "http://0177.0.0.1/"])
 def test_addresses_on_the_users_own_network_are_private(url):
     assert safety.private_address(url)
+
+
+def test_an_address_written_as_plain_numbers_is_read_the_same_on_every_computer():
+    """Mac and Linux open 2130706433 as 127.0.0.1 and Windows may not, so the tool reads these forms itself."""
+    read = safety._numeric_ipv4
+    for text in ["2130706433", "0x7f000001", "127.1", "0177.0.0.1", "127.0.0.1", "127.0.0.1."]:
+        assert read(text) == ipaddress.IPv4Address("127.0.0.1"), text
+    assert read("134744072") == ipaddress.IPv4Address("8.8.8.8")
+    for text in ["example.com", "1.2.3.4.5", "256.1.1.1", "08", "4294967296", "12ab", "", "1..2", "٣"]:
+        assert read(text) is None, text
+
+
+def test_output_is_utf8_where_the_system_would_refuse_a_character(tmp_path, monkeypatch):
+    """Before Python 3.15, Windows gives saved output an old encoding. A page in another script must not end the run."""
+    page = tmp_path / "page.html"
+    page.write_text('<html><head><title>東京 → ✓</title><script type="application/ld+json">'
+                    '{"@context": "https://schema.org", "@type": "Organization", "name": "東京 → ✓"}</script></head>'
+                    "<body><h1>東京 → ✓</h1></body></html>", encoding="utf-8")
+    raw = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="cp1252"))
+    monkeypatch.delenv("PYTHONIOENCODING", raising=False)
+    cli.main(["check", "--html-file", str(page), "--verbose", "--no-lookups"])
+    sys.stdout.flush()
+    assert "東京" in raw.getvalue().decode("utf-8")
 
 
 def test_a_public_address_is_not_private():

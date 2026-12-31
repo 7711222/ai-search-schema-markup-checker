@@ -194,11 +194,19 @@ def test_env_file_only_supplies_the_three_keys_and_leaves_the_environment_alone(
     assert dict(os.environ) == before
 
 
+@pytest.mark.skipif(os.name == "nt", reason="Windows has no such permission bits")
 def test_an_env_file_others_can_read_gets_a_warning_without_the_key(tmp_path):
     env_file = write_env(tmp_path / ".env", f"OPENAI_API_KEY={KEY}\n")
     env_file.chmod(0o644)
     warnings = settings.load(tmp_path / "none.yaml", env=names_only(tmp_path), env_file=env_file).warnings
     assert "chmod 600" in warnings[0] and KEY not in warnings[0]
+
+
+def test_no_permission_warning_where_the_system_has_no_such_permissions(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "_PERMISSION_BITS", False)  # as on Windows
+    env_file = write_env(tmp_path / ".env", f"OPENAI_API_KEY={KEY}\n")
+    env_file.chmod(0o644)
+    assert settings.load(tmp_path / "none.yaml", env=names_only(tmp_path), env_file=env_file).warnings == []
 
 
 @pytest.fixture
