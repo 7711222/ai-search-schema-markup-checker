@@ -1,5 +1,7 @@
 # AI Search Schema Markup Checker
 
+[![tests](https://github.com/7711222/ai-search-schema-markup-checker/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/7711222/ai-search-schema-markup-checker/actions/workflows/tests.yml)
+
 **You built a website, for yourself or for a client. You want ChatGPT and other AI tools to find the information on it. They may be getting a blank page, or the wrong facts.**
 
 This checks what they can read. Run one command on your page, and it lists the errors and what to do about each one. You don't need to know SEO.
